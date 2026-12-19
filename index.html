@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>비공개 시안</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#002046;color:#fff;font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}form{width:min(360px,86vw)}h1{font-size:24px;margin:0 0 6px}p{margin:0 0 20px;color:#C7D5EE}input,button{width:100%;box-sizing:border-box;height:54px;border-radius:14px;font:inherit}input{border:0;padding:0 16px;background:#fff;color:#002046}button{margin-top:10px;border:0;background:#FFCF4A;color:#002046;font-weight:700;cursor:pointer}#m{min-height:1.6em;margin:12px 0 0;color:#FFCF4A}</style></head>
+<body><form id="f"><h1>비공개 시안</h1><p>전달받은 비밀번호를 입력해 주세요.</p><label for="p" style="position:absolute;left:-9999px">비밀번호</label><input id="p" type="password" autocomplete="off" required><button>열기</button><p id="m" role="alert"></p></form>
+<script>(()=>{const f=document.getElementById('f'),m=document.getElementById('m'),s=crypto.subtle,S=Uint8Array.from(atob('hXnUSLd8hP76exph7Ary5w=='),c=>c.charCodeAt(0));
+const get=()=>fetch('index.bin?v=8579d448').then(r=>{if(!r.ok)throw Error('load');return r.arrayBuffer()});let data=get();data.catch(()=>{});
+f.onsubmit=async e=>{e.preventDefault();m.textContent='여는 중입니다. 휴대전화에서는 몇 초 걸립니다.';let d;
+try{d=new Uint8Array(await data)}catch(x){data=get();data.catch(()=>{});m.textContent='화면을 불러오지 못했습니다. 다시 눌러 주세요.';return}
+try{const b=await s.importKey('raw',new TextEncoder().encode(document.getElementById('p').value.trim()),'PBKDF2',false,['deriveKey']),k=await s.deriveKey({name:'PBKDF2',salt:S,iterations:600000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);
+const h=new TextDecoder().decode(await s.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)));document.open();document.write(h);document.close()}catch(x){m.textContent='비밀번호가 맞지 않습니다.'}}})()</script></body></html>
